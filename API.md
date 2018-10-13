@@ -1,1 +1,0 @@
-This is documentation for the KIT API
