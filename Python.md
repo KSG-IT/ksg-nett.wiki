@@ -13,5 +13,8 @@ There are currently two major versions versions of python: 2 and 3. There is a s
 Python is a strongly, dynamically typed language.
 
 
+***
+
+
 Learn more:
 * [A great introduction to python (10 videos totaling 45 minutes)](https://www.youtube.com/playlist?list=PLlcnQQJK8SUjW_HiBWhZ_XOfCq9Hu0aeY)
