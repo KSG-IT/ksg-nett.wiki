@@ -7,8 +7,8 @@ By creating a set of URLs supporting certain REST operations (called _endpoints_
 Django does not support REST out of the box. However, we can use a popular plugin for this purpose: Django REST Framework (DRF). DRF provides 2 main additions to django:
 1) Make django views REST compatible  
 &rarr; We can use the views.py file to define our REST operations, how we should process the data, and how to return it.
-2) Add support for _serializing_ and _deserializing data_
-In order to make the JSON data received on the server usable in django, we need to convert it into python datatypes. For this purpose, we use a _deserializer_. For the opposite direction, when we want to return data to the user in JSON, we use a _serializer_. DRF supports both deserializing and serializing data for us.
+2) Add support for _serializing_ and _deserializing data_  
+&rarr; In order to make the JSON data received on the server usable in django, we need to convert it into python datatypes. For this purpose, we use a _deserializer_. For the opposite direction, when we want to return data to the user in JSON, we use a _serializer_. DRF supports both deserializing and serializing data for us.
 
 # Intermediate
 
