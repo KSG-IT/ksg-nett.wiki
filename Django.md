@@ -16,7 +16,10 @@ There are three important concepts in django:
 # Advanced
 
 
+***
+
 
 Learn more:
 * [Go through the django tutorial to get a good overview of how django works](https://docs.djangoproject.com/en/dev/intro/tutorial01/)
 * [If you have trouble understanding how models work](https://arevej.me/django-models/)
+* [Official django documentation](https://docs.djangoproject.com/en/dev/)
