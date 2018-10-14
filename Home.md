@@ -6,7 +6,7 @@ Each document is meant as a quick-and-dirty summary where I have intentionally l
 I have structured all documents into three sections: **Beginner**, **intermediate**, and **advanced**, based on the difficulty of the material presented, and the level of previous knowledge required. You can decide for yourself if you want to read through each section or each document in order. At the bottom of each document is a section titled _Learn more_ where I have placed some useful links to resources that explores the discussed concepts in greater detail.
 
 The documents are as follows:
-1) Python
+1) [Python](https://github.com/KSG-IT/ksg-nett/wiki/Python)
 2) [Django](https://github.com/KSG-IT/ksg-nett/wiki/Django)
 3) [Django REST Framework (DRF)](https://github.com/KSG-IT/ksg-nett/wiki/Django-REST-Framework)
 4) Git
