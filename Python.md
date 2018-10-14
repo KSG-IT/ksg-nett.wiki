@@ -2,7 +2,7 @@
 
 Python is a programming language. Some people say it is better than other programming languages, and some say it is worse. What is true is that it is a fairly easy language to learn.
 
-Since there already exists excellent tutorials on python (like the ones I have linked to below), I urge you to check out these instead.
+Since there already exists excellent tutorials on python (like the ones I have linked to below), I urge you to check out these instead of me trying to recreate them here.
 
 # Intermediate
 
