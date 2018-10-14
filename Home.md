@@ -8,7 +8,7 @@ I have structured all documents into three sections: **Beginner**, **intermediat
 The documents are as follows:
 1) Python
 2) [Django](https://github.com/KSG-IT/ksg-nett/wiki/Django)
-3) Django REST Framework (DRF)
+3) [Django REST Framework (DRF)](https://github.com/KSG-IT/ksg-nett/wiki/Django-REST-Framework)
 4) Git
 5) KIT Soft skills
 6) Developer toolkit
