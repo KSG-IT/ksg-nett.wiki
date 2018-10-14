@@ -17,4 +17,5 @@ Python is a strongly, dynamically typed language.
 
 
 Learn more:
-* [A great introduction to python (10 videos totaling 45 minutes)](https://www.youtube.com/playlist?list=PLlcnQQJK8SUjW_HiBWhZ_XOfCq9Hu0aeY)
+* [A great video introduction to python (10 videos totaling 45 minutes)](https://www.youtube.com/playlist?list=PLlcnQQJK8SUjW_HiBWhZ_XOfCq9Hu0aeY)
+* [Step-by-step introduction to python conecpts](https://www.tutorialspoint.com/python/index.htm)
