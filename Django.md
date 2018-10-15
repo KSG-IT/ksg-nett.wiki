@@ -32,6 +32,85 @@ ksg-nett/
 
 # Intermediate
 
+Let's go a bit in depth on the most important django concepts and terminologies
+
+### Models
+
+We use models to define what data fields and relations we want to store in our database.
+Django supports a multitude of field types, e.g. strings, integers, floats and booleans. Relations between models can be either one-to-one, many-to-one (foreign key), or many-to-many.
+
+A typical model looks like this:
+
+```   
+from django.db import models
+
+class MyModel:
+    text = models.CharField()
+    number = models.IntegerField()
+    boolean = models.BoolField()
+	
+    one_to_one_relation = models.OneToOneField('AnotherModel')  # MyModel entries cannot reference AnotherModel entries more than once
+    many_to_one_relation = models.ForeignKey('AnotherModel')  # Multiple MyModel entries can reference the same AnotherModel entry
+    many_to_many_relation = models.MAnyToManyField('AnotherModel')  # Multiple MyModel entries can reference multiple AnotherModel entries
+```
+
+Using the django _object-relational mapper_ (ORM), we can load database entries into memory as _objects_ and process them. There are two ways to retrieve objects, while specifying the field values we want:  
+1) Retrieve _one_ matching object using `get`, e.g. `get(name="Tormod")`
+2) Retrieve a `queryset` (list) of matching objects using `filter` or `exclude`, e.g. `filter(name="KSG")`
+
+All ORM methods are accessed through the model's _manager_, which as default is called `objects`. Typical queries look like:
+
+```
+from app.models import MyModel
+
+object = MyModel.objects.get(name="Tormod")
+
+object_queryset = MyModel.objects.filter(name="Tormod").exclude(age=20)  # Query operations can be chained as long as we still are using a queryset
+
+another_object = MyModel.objects.get(related_model__name="KSG")  # Perform lookups on a related model's fields by using two underscores ( __ )
+
+```
+
+We can also use the ORM to save and delete objects to/from the database. Typical queries look like:
+
+```
+new_object = MyModel.objects.create(name="Christian")  # Create a new object
+
+new_object = MyModel.objects.filter(name="Tormod).update(name="domroT)  # Update an existing entry from the queryset
+
+MyModel.objects.filter(name="domroT).delete()  # Delete an existing entry
+
+# You can also do these operations on an object instead
+
+new_object = MyModel(name="Christian)
+new_object.save()
+
+new_object = MyModel.objects.get(name="Tormod)
+new_object.name="domroT
+new_object.save()
+
+new_object.delete()
+
+```
+
+
+Views
+
+urls.py
+templates
+settings.py
+
+
+
+
+Django admin
+
+Migrations
+
+static content
+
+tests
+
 
 # Advanced
 
