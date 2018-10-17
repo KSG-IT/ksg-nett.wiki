@@ -25,10 +25,16 @@ ksg-nett/
     ksg-nett/
         __init__.py
         settings.py
+    manage.py
 ```
 (Note that all folders inside our project need to contain an empty python file named `__init__.py`)
 
 
+Inside our project folder is a file named `manage.py`. This is used to run administrative commands directly to our django server. In order to use it, you run it like a normal python script with the command you would like to run.
+```
+python manage.py <command> <any additional arguments>
+```
+Example commands are `createsuperuser` (create new admin user), `makemigrations` (create a database migration, which is explained later) and `startapp` (create a new app in our project).
 
 # Intermediate
 
