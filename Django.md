@@ -100,11 +100,44 @@ new_object.delete()
 ```
 
 
-Views
+### Views
 
-urls.py
-templates
-settings.py
+Django views are used for defining how users should interact with our web application. Views are closesly connected to both *URLs* and *templates* in that a URL _points_ to a view that _renders_ a template.
+
+A view is defined this way:  
+```
+from django.shortcuts import render
+
+def my_view(request):
+    context = {'key': value}
+    return render(request=request, template_name='app/my_template.html', context=context)
+```
+Here, we use the built-in method `render` to input the data in `context` into our template `my_template.html`, and return it.
+
+The insides of `my_template.html` typically looks like this:
+```
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>My template</title>
+    </head>
+    <body>
+        The value provided is {{ key }}
+    </body>
+</html>
+```
+Here, a _template variable_ is used to input the value provided by specified key from the context upon rendering. This is called by using double curly braces. After calling the above view, the body of the html will read "The value provided is value".
+
+To allow users to connect to this view, we need to map it to a URL. URL configs are specified per app in the file `urls.py`. Such a file typically looks like:
+```
+from app.views import my_view
+from django.urls import path
+
+urlpatterns = [
+    path('my-view/', my_view)
+]
+```
+Here, we use the `path` tool to construct our URL. We are saying that when accessing `domain.com/app/my-view/`, django should call the `my_view` function. 
 
 
 
