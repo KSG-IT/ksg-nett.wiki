@@ -13,7 +13,7 @@ To create a web application using django, we start with a folder called the _pro
 
 Inside each app we define the logic for the three concepts mentioned previously: Logic for the models and views  are contained inside their own python file, usually called `models.py` and `views.py`, respectively. Templates are created as html files, and stored in a common folder called `templates/<app_name>/`. A typical django project, like ksg-nett, will thus look like this:
 
-```
+```python
 ksg-nett/
     economy/
         templates/
@@ -31,7 +31,7 @@ ksg-nett/
 
 
 Inside our project folder is a file named `manage.py`. This is used to run administrative commands directly to our django server. In order to use it, you run it like a normal python script with the command you would like to run.
-```
+```bash
 python manage.py <command> <any additional arguments>
 ```
 Example commands are `createsuperuser` (create new admin user), `makemigrations` (create a database migration, which is explained later) and `startapp` (create a new app in our project).
@@ -47,7 +47,7 @@ Django supports a multitude of field types, e.g. strings, integers, floats and b
 
 A typical model looks like this:
 
-```   
+```python
 from django.db import models
 
 class MyModel:
@@ -66,7 +66,7 @@ Using the django _object-relational mapper_ (ORM), we can load database entries 
 
 All ORM methods are accessed through the model's _manager_, which as default is called `objects`. Typical queries look like:
 
-```
+```python
 from app.models import MyModel
 
 object = MyModel.objects.get(name="Tormod")
@@ -79,7 +79,7 @@ another_object = MyModel.objects.get(related_model__name="KSG")  # Perform looku
 
 We can also use the ORM to save and delete objects to/from the database. Typical queries look like:
 
-```
+```python
 new_object = MyModel.objects.create(name="Christian")  # Create a new object
 
 new_object = MyModel.objects.filter(name="Tormod).update(name="domroT)  # Update an existing entry from the queryset
@@ -105,7 +105,7 @@ new_object.delete()
 Django views are used for defining how users should interact with our web application. Views are closesly connected to both *URLs* and *templates* in that a URL _points_ to a view that _renders_ a template.
 
 A view is defined this way:  
-```
+```python
 from django.shortcuts import render
 
 def my_view(request):
@@ -115,7 +115,7 @@ def my_view(request):
 Here, we use the built-in method `render` to input the data in `context` into our template `my_template.html`, and return it.
 
 The insides of `my_template.html` typically looks like this:
-```
+```html
 <html>
     <head>
         <meta charset="UTF-8">
@@ -129,7 +129,7 @@ The insides of `my_template.html` typically looks like this:
 Here, a _template variable_ is used to input the value provided by specified key from the context upon rendering. This is called by using double curly braces. After calling the above view, the body of the html will read "The value provided is value".
 
 To allow users to connect to this view, we need to map it to a URL. URL configs are specified per app in the file `urls.py`. Such a file typically looks like:
-```
+```python
 from app.views import my_view
 from django.urls import path
 
