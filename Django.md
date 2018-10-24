@@ -163,7 +163,37 @@ Finally, we need to add the admin panel to our admin site. This is done by calle
 
 The admin site is browsable by accessing https://example.com/admin. In order to access it, you need to log in as a superuser. 
 
-Migrations
+### Migrations
+
+Migrations are a list or chronological files that describe changes done in your models so that the database can keep in sync. The list works as a changelog where you can keep track of what changes has been applied to the database structure, and which have not. The are stored inside the folder `migrations` in each app, and each migration always starts with a number to keep track of the order, and usually ends with a timestamp, e.g. `0002_auto_20180429_1447.py`. You should never alter any migration file after it has been created, unless you _really_ like to debug database related issues.
+
+Most migrations are (luckily) handled automatically for us by django by using the two following commands through `manage.py`:
+* `makemigrations`: This should be run whenever you have done any changes to a models.py file, and will create a migrations file containing the changes and any dependencies. Note: It's important that you include this file in your commit when pushing the changes to github.
+*  `migrate`: This connects to the database and applies the changes. You normally don't have to run this manually as it is handled for us when we deploy our changes.
+
+Here's an example of both:
+```bash
+# A change has been made to a models.py file
+
+# Create migrations for all apps with changes
+python manage.py makemigrations
+
+# Create migrations for a specific app
+python manage.py makemigrations app_name
+
+# A new migration file is created, e.g. 0002_auto_20180429_1447.py
+
+# Apply all migrations to database
+python manage.py migrate
+
+# Apply all migrations for a specific app
+python manage.py migrate app_name
+
+# Apply a specific migration, e.g. the one we created
+python manage.py migrate app_name 0002
+
+# Django should print out a list telling you whether the migration was applied successfully or not
+```
 
 static content
 
