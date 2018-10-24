@@ -214,7 +214,7 @@ class TestClass(TestCase):
         self.assertTrue(result)
 ```
 
-Tests need to `assert` something. In the above case, we want to check that `result` evaluates to true. If it does, the test passes. It not, the test fails.
+Tests need to _assert_ something. In the above case, we want to check that `result` evaluates to true. If it does, the test passes. If not, the test fails.
 
 In order to run our tests, we simply run the command `test` using `manage.py`:
 
