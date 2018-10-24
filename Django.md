@@ -140,9 +140,28 @@ urlpatterns = [
 Here, we use the `path` tool to construct our URL. We are saying that when accessing `domain.com/app/my-view/`, django should call the `my_view` function. 
 
 
+### Django admin
 
+Django makes it easy to browse the data we have stored by writing _admin panels_. An admin panel is written per app in the file `admin.py`, and typically looks like:
+```python
+from django.contrib import admin
 
-Django admin
+class MyModelAdmin(admin.ModelAdmin):
+	pass
+
+class AnotherModelAdmin(admin.ModelAdmin):
+	list_display = ['field1', 'field2']
+
+admin.site.register(MyModel, MyModelAdmin)
+admin.site.register(AnotherModel, AnotherModelAdmin)
+```
+
+In each class we define what data we want to show in the overview. `pass` means here that we should default to showing all fields. If we want more control over what we are displaying, we can define a `list_display` variable, which inputs a list containing field names.
+By clicking on an object in the list, we will enter a new page where are able to view all fields defined in the model.
+
+Finally, we need to add the admin panel to our admin site. This is done by called `admin.site.register()`, where we say what model should correspond with our panel.
+
+The admin site is browsable by accessing https://example.com/admin. In order to access it, you need to log in as a superuser. 
 
 Migrations
 
