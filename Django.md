@@ -195,10 +195,38 @@ python manage.py migrate app_name 0002
 # Django should print out a list telling you whether the migration was applied successfully or not
 ```
 
-static content
+### Testing
 
-tests
+Testing your code is often regarded as even writing it in the first place. Luckily, django makes it easy to write and run tests as well, so there's no reason not to.
 
+Tests are written per app and placed inside the `tests.py` file. Here, we define _test classes_ that contain separate _test cases_, or simply _tests_. Each test class can also contain a _setup_ function (called `setUp`) that is used to collect common functionality that should be run for each test. Here's an example:
+
+```python
+from django.test import TestCase
+
+class TestClass(TestCase):
+    def setUp(self):
+        self.common_variable = do_something()  # Store the variable in `self` to access it from all tests
+
+    def test_do_something_else(self):  # All tests need to start with the word `test`
+        result = check_something(self.common_variable)
+
+        self.assertTrue(result)
+```
+
+Tests need to `assert` something. In the above case, we want to check that `result` evaluates to true. If it does, the test passes. It not, the test fails.
+
+In order to run our tests, we simply run the command `test` using `manage.py`:
+
+```bash
+# Run all tests in our application
+python manage.py test
+
+# Run all tests for a specific app
+python manage.py test app_name
+```
+
+Check out the _KIT Soft Skills_ section for conventions on how to write your tests.
 
 # Advanced
 
