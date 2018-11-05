@@ -228,6 +228,50 @@ python manage.py test app_name
 
 Check out the _KIT Soft Skills_ section for conventions on how to write your tests.
 
+
+### Forms
+
+Sometimes we want users to enter information into our web application, but want to ensure they do it in a secure and controllable way. Forms are used to overcome both these cases. In django, we have access to tools we can use for both creating forms, validating the input data and building the form into our template.
+
+All forms are usually contained in a separate file, `forms.py`, like this:
+
+```python
+from django import forms
+
+class Form(forms.Form):
+    text = forms.CharField()  # CharField says that `text` should be validated as a string
+```
+
+Then, we use this form in our view:
+
+```python
+from .forms import Form
+
+def my_form_view(request):
+    if request.method == 'POST': 
+        form = Form(request.POST)
+        if form.is_valid():
+            return render(request=request, template_name='app/response_template.html', context=form.cleaned_data)
+    else:
+        form = Form()
+        return render(request=request, template_name='app/request_template.html',  {'form': form})
+```
+
+Forms utilize two types of _HTTP methods_, namely GET and POST. GET is usually used for retrieving data, like browing a web page. POST, on the other hand, is usually used for transmitting data, like providing your username and password when logging in somewhere. 
+In the above view, we add a conditional so that the same view can be used for both transmitting and retrieving data. When browsing the URL that points to the view, you will use GET, which causes the view to serve you `request_template.html`, which has been rendered with an empty version of our form, like this: 
+
+```html
+<form action="/my-form-view/" method="post">
+    {{ form }}
+    <input type="submit" value="Submit">
+</form>
+```
+
+While here, we can submit the form, which will call the view again, but this time with POST. The view will access whatever data is transmitted with the request (as retrieved using `request.POST`), and populate our form with it.
+To validate the user's input data, we use the form's `is_valid` method, which in this case checks that `text` has been provided as a string. If the data is valid, it will be accesible through the `cleaned_data` attribute in our form. If everything is OK, we render `response_template.html` with the validated data and serve it.
+
+Django forms support many different data types, not just strings, and you can also specify constraints. The full list of field types can be found here: https://docs.djangoproject.com/en/dev/ref/forms/fields/#built-in-field-classes
+
 # Advanced
 
 
