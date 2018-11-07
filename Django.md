@@ -57,43 +57,43 @@ class MyModel:
 	
     one_to_one_relation = models.OneToOneField('AnotherModel')  # MyModel entries cannot reference AnotherModel entries more than once
     many_to_one_relation = models.ForeignKey('AnotherModel')  # Multiple MyModel entries can reference the same AnotherModel entry
-    many_to_many_relation = models.MAnyToManyField('AnotherModel')  # Multiple MyModel entries can reference multiple AnotherModel entries
+    many_to_many_relation = models.ManyToManyField('AnotherModel')  # Multiple MyModel entries can reference multiple AnotherModel entries
 ```
 
 Using the django _object-relational mapper_ (ORM), we can load database entries into memory as _objects_ and process them. There are two ways to retrieve objects, while specifying the field values we want:  
-1) Retrieve _one_ matching object using `get`, e.g. `get(name="Tormod")`
-2) Retrieve a `queryset` (list) of matching objects using `filter` or `exclude`, e.g. `filter(name="KSG")`
+1) Retrieve _one_ matching object using `get`, e.g. `get(text="Tormod")`
+2) Retrieve a `queryset` (list) of matching objects using `filter` or `exclude`, e.g. `filter(text="KSG")`
 
 All ORM methods are accessed through the model's _manager_, which as default is called `objects`. Typical queries look like:
 
 ```python
 from app.models import MyModel
 
-object = MyModel.objects.get(name="Tormod")
+object = MyModel.objects.get(text="Tormod")
 
-object_queryset = MyModel.objects.filter(name="Tormod").exclude(age=20)  # Query operations can be chained as long as we still are using a queryset
+object_queryset = MyModel.objects.filter(text="Tormod").exclude(number=20)  # Query operations can be chained as long as we still are using a queryset
 
-another_object = MyModel.objects.get(related_model__name="KSG")  # Perform lookups on a related model's fields by using two underscores ( __ )
+another_object = MyModel.objects.get(anothermodel__name="KSG")  # Perform lookups on a related model's fields by using two underscores ( __ )
 
 ```
 
 We can also use the ORM to save and delete objects to/from the database. Typical queries look like:
 
 ```python
-new_object = MyModel.objects.create(name="Christian")  # Create a new object
+MyModel.objects.create(text="Christian")  # Create a new object
 
-new_object = MyModel.objects.filter(name="Tormod).update(name="domroT)  # Update an existing entry from the queryset
+MyModel.objects.filter(text="Tormod).update(text="domroT)  # Update an existing entry from the queryset
 
-MyModel.objects.filter(name="domroT).delete()  # Delete an existing entry
+MyModel.objects.filter(text="domroT").delete()  # Delete an existing entry
 
 # You can also do these operations on an object instead
 
-new_object = MyModel(name="Christian)
+new_object = MyModel(text="Christian)
 new_object.save()
 
-new_object = MyModel.objects.get(name="Tormod)
-new_object.name="domroT
-new_object.save()
+existing_object = MyModel.objects.get(text="Tormod)
+existing_object.text = "domroT
+existing_object.save()
 
 new_object.delete()
 
