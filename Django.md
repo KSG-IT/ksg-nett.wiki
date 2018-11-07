@@ -274,6 +274,44 @@ Django forms support many different data types, not just strings, and you can al
 
 # Advanced
 
+This section covers more advanced topics in django that you might or might not find useful.
+
+### Signals
+
+Signals are triggers that listen for events and do something when that event occurs. For example, if we want to send en email when we update some object, we can add this operation as a signal. To do this, we must first enable signals for our app. Locate or create the file `apps.py` and make sure it looks like this:
+
+```python
+from django.apps import AppConfig
+
+class MyAppConfig(AppConfig):
+    name = 'myapp'
+
+    def ready(self):
+        import myapp.signals
+```
+
+Now we are ready to create our signals, which should be placed inside the file `signals.py`. Each signal is created as a _receiver_ which listens for a specific trigger from a _sender_ object.
+
+```python
+from django.db.models.signals import pre_save, post_save
+from django.dispatch import receiver
+
+from myapp.models import MyModel, AnotherModel
+
+
+@receiver(pre_save, sender=MyModel)
+def pre_save_signal(instance, **kwargs):
+    send_email(subject=instance)
+	
+@receiver(post_save, sender=AnotherModel)
+def post_save_signal(instance, **kwargs):
+    send_email(subject=instance)
+```
+
+Triggers are typically database changes. In the above example, we have shown the two most common: `pre_save` and `post_save`. The first is triggered just _before_ the object is saved to the database, and the second just _after_ it is saved.  
+What this means for the example is that when `MyModel` objects are saved, we will send an email just before the save operation, and when `AnotherModel` objects are saved, we send an email just after.
+
+Please keep in mind that signal code is still run sequentially, so you should not try to use signals to "offload" work that you don't need to be run immediately. If this is your intention, please look into projects like [Celery](http://www.celeryproject.org).
 
 ***
 
