@@ -75,6 +75,8 @@ object_queryset = MyModel.objects.filter(text="Tormod").exclude(number=20)  # Qu
 
 another_object = MyModel.objects.get(anothermodel__name="KSG")  # Perform lookups on a related model's fields by using two underscores ( __ )
 
+complex_query_object = MyModel.objects.get(text="KSG", number=10, anothermodel__name="KSG")  # You can search for objects matching multiple fields by separating them with a comma
+
 ```
 
 We can also use the ORM to save and delete objects to/from the database. Typical queries look like:
@@ -312,6 +314,49 @@ Triggers are typically database changes. In the above example, we have shown the
 What this means for the example is that when `MyModel` objects are saved, we will send an email just before the save operation, and when `AnotherModel` objects are saved, we send an email just after.
 
 Please keep in mind that signal code is still run sequentially, so you should not try to use signals to "offload" work that you don't need to be run immediately. If this is your intention, please look into projects like [Celery](http://www.celeryproject.org).
+
+
+### Advanced Queryset operations 
+
+While querying for objects, you don't have to search for an exact match. Here are some examples of more complex queries:
+
+```python
+.filter(value__lt=10)  # Search for objects whose `value` attribute is less than 10
+
+.filter(value__lte=10)  # Search for objects whose `value` attribute is less than or equal to 10
+
+.filter(value__gt=0)  # Search for objects whose `value` attribute is greater than 0
+
+.filter(value__gte=0)  # Search for objects whose `value` attribute is greater than or equal to 0
+
+.filter(value__startswith="Tormod") # Search for objects whose `value` attribute starts with "Tormod" (case sensitive)
+
+.filter(value__istartswith="Tormod") # Search for objects whose `value` attribute starts with "Tormod" (not case sensitive)
+
+.filter(value__endswith="Tormod") # Search for objects whose `value` attribute ends with "Tormod" (case sensitive)
+
+.filter(value__iendswith="Tormod") # Search for objects whose `value` attribute ends with "Tormod" (not case sensitive)
+
+.filter(value__contains="KSG") # Search for objects whose `value` attribute contains "KSG" (case sensitive)
+
+.filter(value__icontains="KSG") # Search for objects whose `value` attribute contains "KSG" (not case sensitive)
+
+# Use Q to "or" and "and" your queries using | and &
+
+from django.db.models import Q
+
+.filter(Q(value=0) | Q(value=10)) # Search for objects whose `value` attribute is either 0 or 10
+
+.filter(Q(value=0) & Q(field="KSG")) # Search for objects whose `value` attribute is 0 and `field` attribute is "KSG"
+
+.filter(Q(value=0) & Q(field="KSG"), name="Tormod") # Q can be combined with normal query commas (which is the same as "and"), but you must always start with Q and end with the commas
+
+# Compare two attributes of the same object by using F
+
+from django.db.models import F
+
+.filter(value=F('field')) # Search for objects whose `value` attribute matches it's `field` attribute
+```
 
 ***
 
