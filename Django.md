@@ -50,7 +50,7 @@ A typical model looks like this:
 ```python
 from django.db import models
 
-class MyModel:
+class MyModel(models.Model):
     text = models.CharField()
     number = models.IntegerField()
     boolean = models.BoolField()
@@ -356,6 +356,50 @@ from django.db.models import Q
 from django.db.models import F
 
 .filter(value=F('field')) # Search for objects whose `value` attribute matches it's `field` attribute
+```
+
+
+### Custom Managers
+
+Previously we have seen how to create querysets by using a model's _manager_, which is called `objects` as default. The manager defines all the functionality we need in order to perform queries, i.e. the `filter` and `get` methods all come from the default manager.
+
+Sometimes it can be useful to create a custom manager for your model, e.g. if we have a specific query that are used multiple places in our code. In this case, we are better off by defining our own manager for this model, and put the query inside there instead. Since we also extend our custom manager with the default manager, we still have access to all existing query functionality.
+
+Custom managers are usually placed inside the file `managers.py`:
+
+```python
+from django.db import models
+
+class MyModelManager(models.Manager):
+    def common_query_operation(self):
+        return self.get_queryset().filter(Q(value=0) & Q(field="KSG"), name="Tormod")
+```
+
+Inside the manager class, we define the queries as python functions. In addition, we use the `get_queryset()` method to return the model's queryset; since we are "inside" `objects`, we cannot use `MyModel.objects.all()` like we usually would.
+
+Finally, we need to connect our custom manager with our model:
+
+```python
+from myapp.managers import MyModelManager
+
+class MyModel(models.Model):
+    ...
+
+    objects = MyModelManager()
+```
+
+You can call the custom manager whaterver you want, and you can also define multiple, custom managers for a model. In this case we override the default manager by calling our custom manager `objects` as well.
+
+Now, whenever we need to perform our common query, we can simply run:
+
+```python
+MyModel.objects.common_query_operation()
+```
+
+We can still perform more queries after calling our custom one:
+
+```python
+MyModel.objects.common_query_operation().filter(anothermodel__name="Christian")
 ```
 
 ***
