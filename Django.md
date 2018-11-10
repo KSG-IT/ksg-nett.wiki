@@ -402,6 +402,29 @@ We can still perform more queries after calling our custom one:
 MyModel.objects.common_query_operation().filter(anothermodel__name="Christian")
 ```
 
+
+### Advanced Migration Operations
+
+Here are some migration commands that are nice to know:
+
+```bash
+# Show a list of all migrations, and which have been applied
+python manage.py showmigrations
+
+# Show a list of all migrations, and which have been applied, for a specific app
+python manage.py showmigrations app_name
+
+# Reset migrations for a specific app
+python manage.py migrate app_name zero
+```
+
+If you find yourself in the situation where the database has been migrated, but your system thinks it hasn't, you can `fake` the migration. This will tell your system that the migration has been applied without connecting to the database at all. Faking is useful when for instance someone else has applied a migration, and your system doesn't know about it. However, be very careful when using this command, as you are saying that your local migration history contains all changes; if it doesn't, you will receive errors when trying to perform subsequent migration operations.  
+To fake a migration, run the following:
+
+```
+python manage.py migrate app_name 0008 --fake
+```
+
 ***
 
 
