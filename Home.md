@@ -9,7 +9,7 @@ The documents are as follows:
 1) [Python](https://github.com/KSG-IT/ksg-nett/wiki/Python)
 2) [Django](https://github.com/KSG-IT/ksg-nett/wiki/Django)
 3) [Django REST Framework (DRF)](https://github.com/KSG-IT/ksg-nett/wiki/Django-REST-Framework)
-4) Git
+4) [Git](https://github.com/KSG-IT/ksg-nett/wiki/Git)
 5) KIT Soft skills
 6) Developer toolkit
 
