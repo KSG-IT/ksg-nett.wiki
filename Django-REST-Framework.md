@@ -22,7 +22,7 @@ DRF makes vanilla django urls work like EPs. The only thing we need to consider 
 
 ```python
 urlpatterns = [
-	path('my-view/', my_view)
+    path('my-view/', my_view)
 ]
 ```
 
@@ -30,7 +30,7 @@ In order to make this more RESTful, we should try to access a specific resource 
 
 ```python
 urlpatterns = [
-	path('views/<int:view_id>', my_view)
+    path('views/<int:view_id>', my_view)
 ]
 ```
 
@@ -127,7 +127,7 @@ class ObjectSerializer(serializers.Serializer):
 A deserializer works in the opposite direction of a serializer, namely transforming input JSON data into a django object. The usage of deserializers differ when creating or updating objects. When creating, you only input the request data. When updating, you need to do the following:
 1) First fetch the object using the `get_object` method, which also requires the  `lookup_url_kwarg` constant to be set to what the URL id variable is set to. Input this into the deserializer.
 2) Then input the request data.
-3) The tell the deserializer if you should _partially_ update the object, i.e. if you are updating only some of the objects fields. If you are replacing all fields, you should not include this.
+3) Then tell the deserializer if you should _partially_ update the object, i.e. if you are updating only some of the objects fields. If you are replacing all fields, you should not include this.
 After instantiating the deserializer, you should _validate_ the input data by using the `is_valid` method. The validator ensures that the object can be created/updated successfully, and will return an error otherwise. If the validator passes, you can `save` the deserializer, which will write the changes to the database. Optionally, you can then serialize the new object and return it back to the client.  
 A deserializer typically looks just like a serializer, except the fields are writeable. In addition, we can include custom validators and create/update mechanisms.
 
