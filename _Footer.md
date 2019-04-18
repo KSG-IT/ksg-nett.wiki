@@ -1,1 +1,1 @@
-![](http://mudbrick.us/images/ICONE_EN_CONSTRUCTION.gif)
+![](https://user-images.githubusercontent.com/6738930/56371467-763f7080-61fd-11e9-877d-c830dae61c0a.gif)
